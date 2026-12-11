@@ -53,6 +53,11 @@ Variables supporting modular external integrations. If omitted, the application 
 | `PAYTM_UPI2` | Secondary Paytm UPI VPA handle for multi-account rotation. | System routes all orders to primary merchant. |
 | `PAYTM_WEBSITE` | Paytm website parameter (Default: `DEFAULT`). | Defaults to `DEFAULT` in `src/lib/config/env.ts`. |
 | `PAYTM_ENVIRONMENT` | Paytm mode (`STANDARD` or `CUSTOM`). | Defaults to `STANDARD` in `src/lib/config/env.ts`. |
+| `VERCEL_UPTASH_KV_REST_API_URL` | Primary Vercel Upstash REST endpoint URL for distributed sliding-window rate limiting and Redis clients. | Falls back to `UPSTASH_REDIS_REST_URL` / `KV_REST_API_URL`, then MongoDB TTL + in-memory store. |
+| `VERCEL_UPTASH_KV_REST_API_TOKEN` | Primary Vercel Upstash REST read-write token for authenticated Redis commands. | Falls back to `UPSTASH_REDIS_REST_TOKEN` / `KV_REST_API_TOKEN`. |
+| `VERCEL_UPTASH_KV_REST_API_READ_ONLY_TOKEN` | Vercel Upstash REST read-only token used by `getReadOnlyRedis()` in `src/lib/redis.ts`. | Falls back to write token when omitted. |
+| `VERCEL_UPTASH_KV_URL` | Vercel Upstash KV connection URL (`rediss://...`), resolved by `getRedisConnectionUrl()`. | Optional; REST client uses `VERCEL_UPTASH_KV_REST_API_URL`. |
+| `VERCEL_UPTASH_REDIS_URL` | Vercel Upstash Redis connection URL (`rediss://...`), prioritized by `getRedisConnectionUrl()`. | Optional; REST client uses `VERCEL_UPTASH_KV_REST_API_URL`. |
 | `UPSTASH_REDIS_REST_URL` | Upstash Redis REST URL for distributed sliding-window rate limiting. | Falls back to MongoDB TTL + in-memory store. |
 | `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST Token for authenticated Redis commands. | Paired with `UPSTASH_REDIS_REST_URL`. |
 | `KV_REST_API_URL` / `TOKEN` | Vercel KV alternative aliases for Upstash Redis. | Handled automatically in `src/lib/redis.ts`. |

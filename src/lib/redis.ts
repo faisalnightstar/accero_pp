@@ -12,16 +12,46 @@
 import { Redis, errors } from '@upstash/redis';
 import { Ratelimit } from '@upstash/ratelimit';
 
-let cachedRedis: Redis | null = null;
-let cachedCredentialKey: string | null = null;
+type ClientSlot = 'readwrite' | 'readonly';
+
+const clientCache: Record<ClientSlot, { client: Redis; key: string } | null> = {
+  readwrite: null,
+  readonly: null,
+};
 
 // Shared module-level ephemeral cache for @upstash/ratelimit across warm invocations
 const ratelimitEphemeralCache = new Map<string, number>();
 const ratelimitInstances = new Map<string, Ratelimit>();
 
-function readRedisEnv(): { url: string; token: string } | null {
-  const url = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').trim();
-  const token = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '').trim();
+function resolveRestUrl(): string {
+  return (
+    process.env.VERCEL_UPTASH_KV_REST_API_URL ||
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.KV_REST_API_URL ||
+    ''
+  ).trim();
+}
+
+function resolveWriteToken(): string {
+  return (
+    process.env.VERCEL_UPTASH_KV_REST_API_TOKEN ||
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.KV_REST_API_TOKEN ||
+    ''
+  ).trim();
+}
+
+function resolveReadOnlyToken(): string {
+  return (
+    process.env.VERCEL_UPTASH_KV_REST_API_READ_ONLY_TOKEN ||
+    process.env.KV_REST_API_READ_ONLY_TOKEN ||
+    resolveWriteToken()
+  ).trim();
+}
+
+function readRedisEnv(readOnly = false): { url: string; token: string } | null {
+  const url = resolveRestUrl();
+  const token = readOnly ? resolveReadOnlyToken() : resolveWriteToken();
 
   if (!url || !token) {
     return null;
@@ -30,40 +60,71 @@ function readRedisEnv(): { url: string; token: string } | null {
   return { url, token };
 }
 
-/**
- * Checks whether Upstash Redis REST credentials are configured in the server environment.
- */
-export function isRedisConfigured(): boolean {
-  return readRedisEnv() !== null;
-}
-
-/**
- * Returns the shared singleton Upstash Redis client, or `null` if env vars are not set.
- * Throws `UrlError` synchronously if `UPSTASH_REDIS_REST_URL` is non-empty but malformed.
- */
-export function getRedis(): Redis | null {
-  const creds = readRedisEnv();
+function getOrCreateRedisClient(slot: ClientSlot): Redis | null {
+  const creds = readRedisEnv(slot === 'readonly');
   if (!creds) {
     return null;
   }
 
   const credentialKey = `${creds.url}|${creds.token}`;
-  if (cachedRedis && cachedCredentialKey === credentialKey) {
-    return cachedRedis;
+  const cached = clientCache[slot];
+  if (cached && cached.key === credentialKey) {
+    return cached.client;
   }
 
-  // Clear cached rate limiters if Redis credentials changed
-  ratelimitInstances.clear();
-  ratelimitEphemeralCache.clear();
+  if (slot === 'readwrite') {
+    // Clear cached rate limiters if read-write Redis credentials changed
+    ratelimitInstances.clear();
+    ratelimitEphemeralCache.clear();
+  }
 
-  cachedRedis = new Redis({
+  const client = new Redis({
     url: creds.url,
     token: creds.token,
     signal: () => AbortSignal.timeout(5000),
   });
-  cachedCredentialKey = credentialKey;
+  clientCache[slot] = { client, key: credentialKey };
 
-  return cachedRedis;
+  return client;
+}
+
+/**
+ * Checks whether Upstash Redis REST credentials are configured in the server environment.
+ */
+export function isRedisConfigured(): boolean {
+  return readRedisEnv(false) !== null;
+}
+
+/**
+ * Returns the direct Redis/KV connection URL (`rediss://...` or `redis://...`) when configured
+ * via Vercel Upstash integration keys (`VERCEL_UPTASH_REDIS_URL` / `VERCEL_UPTASH_KV_URL`).
+ */
+export function getRedisConnectionUrl(): string | null {
+  const url = (
+    process.env.VERCEL_UPTASH_REDIS_URL ||
+    process.env.VERCEL_UPTASH_KV_URL ||
+    process.env.REDIS_URL ||
+    process.env.KV_URL ||
+    ''
+  ).trim();
+  return url || null;
+}
+
+/**
+ * Returns the shared singleton Upstash Redis client (read-write), or `null` if env vars are not set.
+ * Prioritizes `VERCEL_UPTASH_KV_REST_API_URL` and `VERCEL_UPTASH_KV_REST_API_TOKEN`.
+ * Throws `UrlError` synchronously if the configured REST URL is non-empty but malformed.
+ */
+export function getRedis(): Redis | null {
+  return getOrCreateRedisClient('readwrite');
+}
+
+/**
+ * Returns the shared singleton read-only Upstash Redis client using
+ * `VERCEL_UPTASH_KV_REST_API_READ_ONLY_TOKEN` (falling back to the read-write token).
+ */
+export function getReadOnlyRedis(): Redis | null {
+  return getOrCreateRedisClient('readonly');
 }
 
 /**
@@ -73,7 +134,7 @@ export function requireRedis(): Redis {
   const client = getRedis();
   if (!client) {
     throw new Error(
-      'Upstash Redis is not configured. Set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN in .env.'
+      'Upstash Redis is not configured. Set VERCEL_UPTASH_KV_REST_API_URL and VERCEL_UPTASH_KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN) in .env.'
     );
   }
   return client;
@@ -115,8 +176,8 @@ export function getRateLimiter(
  * Resets cached Redis and Ratelimit instances (for unit tests).
  */
 export function resetRedisClientForTesting(): void {
-  cachedRedis = null;
-  cachedCredentialKey = null;
+  clientCache.readwrite = null;
+  clientCache.readonly = null;
   ratelimitInstances.clear();
   ratelimitEphemeralCache.clear();
 }

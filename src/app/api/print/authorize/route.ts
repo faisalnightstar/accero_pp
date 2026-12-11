@@ -9,7 +9,7 @@ const authorizePrintSchema = z.object({
   cardIdentifier: z.string().optional(),
   documentId: z.string().optional(),
   printFormat: z.enum(['CR80', 'SHEET', 'PDF']).default('CR80'),
-  metadata: z.record(z.any()).optional(),
+  metadata: z.record(z.string(), z.any()).optional(),
 });
 
 export async function POST(request: Request) {
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
           success: false,
           error: {
             code: 'INVALID_INPUT',
-            message: err.errors[0].message,
+            message: err.issues[0]?.message || 'Invalid print authorization input',
           },
         },
         { status: 400 }

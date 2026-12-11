@@ -35,7 +35,7 @@ const saveDocumentSchema = z.object({
   ]),
   cardIdentifier: z.string().optional(),
   inputMode: z.enum(['API', 'MANUAL']).default('MANUAL'),
-  data: z.record(z.any()),
+  data: z.record(z.string(), z.any()),
   missingFields: z.array(z.string()).default([]),
   isComplete: z.boolean().default(false),
   frontImage: z.string().optional(),
@@ -316,7 +316,10 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.errors[0].message }, { status: 400 });
+      return NextResponse.json(
+        { error: error.issues[0]?.message || 'Validation failed' },
+        { status: 400 }
+      );
     }
     return NextResponse.json(
       { error: error.message || 'Failed to save document record' },

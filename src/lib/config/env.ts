@@ -19,7 +19,12 @@ const envSchema = z.object({
   AXEN_API_KEY: z.string().optional(),
   FASTNEXORA_API_KEY: z.string().optional(),
 
-  // Distributed Rate Limiting (Upstash Redis)
+  // Distributed Rate Limiting (Vercel Upstash KV / Upstash Redis)
+  VERCEL_UPTASH_KV_REST_API_URL: z.string().url().optional(),
+  VERCEL_UPTASH_KV_REST_API_TOKEN: z.string().optional(),
+  VERCEL_UPTASH_KV_REST_API_READ_ONLY_TOKEN: z.string().optional(),
+  VERCEL_UPTASH_KV_URL: z.string().optional(),
+  VERCEL_UPTASH_REDIS_URL: z.string().optional(),
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
 
@@ -49,8 +54,22 @@ export function getEnv(): EnvConfig {
     VOTER_PROVIDER_ORDER: process.env.VOTER_PROVIDER_ORDER,
     AXEN_API_KEY: process.env.AXEN_API_KEY,
     FASTNEXORA_API_KEY: process.env.FASTNEXORA_API_KEY,
-    UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
-    UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+    VERCEL_UPTASH_KV_REST_API_URL: process.env.VERCEL_UPTASH_KV_REST_API_URL || undefined,
+    VERCEL_UPTASH_KV_REST_API_TOKEN: process.env.VERCEL_UPTASH_KV_REST_API_TOKEN || undefined,
+    VERCEL_UPTASH_KV_REST_API_READ_ONLY_TOKEN:
+      process.env.VERCEL_UPTASH_KV_REST_API_READ_ONLY_TOKEN || undefined,
+    VERCEL_UPTASH_KV_URL: process.env.VERCEL_UPTASH_KV_URL || undefined,
+    VERCEL_UPTASH_REDIS_URL: process.env.VERCEL_UPTASH_REDIS_URL || undefined,
+    UPSTASH_REDIS_REST_URL:
+      process.env.VERCEL_UPTASH_KV_REST_API_URL ||
+      process.env.UPSTASH_REDIS_REST_URL ||
+      process.env.KV_REST_API_URL ||
+      undefined,
+    UPSTASH_REDIS_REST_TOKEN:
+      process.env.VERCEL_UPTASH_KV_REST_API_TOKEN ||
+      process.env.UPSTASH_REDIS_REST_TOKEN ||
+      process.env.KV_REST_API_TOKEN ||
+      undefined,
     ALLOW_SANDBOX_RECHARGE: process.env.ALLOW_SANDBOX_RECHARGE,
     ALLOW_MOCK_PROVIDERS: process.env.ALLOW_MOCK_PROVIDERS,
   };
