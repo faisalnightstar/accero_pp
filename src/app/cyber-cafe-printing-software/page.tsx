@@ -326,8 +326,8 @@ export default function CyberCafePrintingSoftwarePage() {
             description="Equip your cyber cafe with modern, reliable printing software. Zero setup fees, instant UPI wallet top-ups, and 100% free lifetime re-prints."
             primaryButtonText="Create Cyber Cafe Account"
             primaryButtonHref="/register"
-            secondaryButtonText="Explore Card Studio"
-            secondaryButtonHref="/studio"
+            secondaryButtonText="Explore All 7 Card Formats"
+            secondaryButtonHref="/services"
           />
 
           {/* Compliance Disclaimer */}

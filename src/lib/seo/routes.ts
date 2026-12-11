@@ -75,10 +75,10 @@ export const CANONICAL_PUBLIC_ROUTES: CanonicalRouteConfig[] = [
   { path: '/resources', priority: 0.7, changeFrequency: 'monthly', category: 'blog', lastModified: '2026-12-12' },
 
   // 7. Institutional, Legal & Trust Pages
-  { path: '/about', priority: 0.7, changeFrequency: 'monthly', category: 'trust', lastModified: '2026-11-10' },
+  { path: '/about', priority: 0.7, changeFrequency: 'monthly', category: 'trust', lastModified: '2026-12-12' },
   { path: '/contact', priority: 0.7, changeFrequency: 'monthly', category: 'trust', lastModified: '2026-12-12' },
   { path: '/faq', priority: 0.8, changeFrequency: 'weekly', category: 'trust', lastModified: '2026-12-12' },
-  { path: '/security', priority: 0.6, changeFrequency: 'monthly', category: 'trust', lastModified: '2026-11-10' },
+  { path: '/security', priority: 0.6, changeFrequency: 'monthly', category: 'trust', lastModified: '2026-12-12' },
   { path: '/privacy-policy', priority: 0.5, changeFrequency: 'yearly', category: 'trust', lastModified: '2026-11-10' },
   { path: '/terms', priority: 0.5, changeFrequency: 'yearly', category: 'trust', lastModified: '2026-12-12' },
   { path: '/refund-policy', priority: 0.5, changeFrequency: 'yearly', category: 'trust', lastModified: '2026-12-12' },

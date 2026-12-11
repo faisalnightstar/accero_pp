@@ -23,7 +23,7 @@ import { Card } from '@/components/ui/Card';
 import { CTASection } from '@/components/public/CTASection';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'About Accero PrintPortal | Independent Document Processing SaaS',
+  title: 'About Us – Independent Document Processing SaaS',
   description:
     'Learn about Accero PrintPortal, our mission to simplify document processing and PVC card tray printing for cyber cafes, CSC operators, and printing shops across India.',
   path: '/about',

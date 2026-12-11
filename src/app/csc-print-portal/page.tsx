@@ -355,8 +355,8 @@ export default function CscPrintPortalPage() {
             description="Join thousands of Indian CSC VLEs who format and print perfect citizen identity cards with zero wasted plastic stock and free lifetime re-prints."
             primaryButtonText="Create Free VLE Account"
             primaryButtonHref="/register"
-            secondaryButtonText="Open Studio Demo"
-            secondaryButtonHref="/studio"
+            secondaryButtonText="Explore All 7 Card Formats"
+            secondaryButtonHref="/services"
           />
 
           {/* Mandatory Independent Legal Disclaimer */}

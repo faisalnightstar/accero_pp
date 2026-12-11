@@ -141,6 +141,41 @@ export default function SecurityPage() {
             </ul>
           </Card>
 
+          {/* Security Controls & DPDP Architecture Breakdown */}
+          <Card className="p-8 border border-slate-200/90 shadow-xs space-y-5 text-left">
+            <h2 className="text-lg font-bold text-[#1D3557]">
+              Technical Controls Protecting Citizen Identity Workflows
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Every API lookup, photo upload, and CR80 PDF export inside Accero PrintPortal runs over TLS 1.3 transport encryption with strict tenant-level isolation between cyber cafe and CSC operator sessions. Our architecture implements data minimization guidelines aligned with India&apos;s Digital Personal Data Protection (DPDP) Act: temporary print caches auto-expire under scheduled retention rules, external provider gateways are tunneled over dedicated static-IP routes, and atomic ledger rollbacks guarantee zero unapproved wallet deductions.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600">
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                <h3 className="font-bold text-[#1D3557]">Authenticated Session Isolation</h3>
+                <p className="leading-relaxed">
+                  Private routes—including operator studios, saved document vaults, wallet transactions, and admin tools—enforce signed HTTP-only authentication tokens and server-side RBAC checks so only the owning center accesses generated files.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                <h3 className="font-bold text-[#1D3557]">Zero PII Analytics Hygiene</h3>
+                <p className="leading-relaxed">
+                  Client-side analytics scrub query parameters and never emit PAN, Aadhaar, Voter EPIC, DL, RC numbers, portraits, or names to tag managers. Review our{' '}
+                  <Link href="/privacy-policy" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Privacy Policy
+                  </Link>
+                  ,{' '}
+                  <Link href="/refund-policy" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Refund &amp; Timeout Policy
+                  </Link>
+                  , and{' '}
+                  <Link href="/terms" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Terms of Service
+                  </Link>.
+                </p>
+              </div>
+            </div>
+          </Card>
+
           {/* Compliance Disclaimer */}
           <div className="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 leading-relaxed flex items-start gap-3 shadow-xs">
             <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
