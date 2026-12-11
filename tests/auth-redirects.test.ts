@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { SignJWT } from 'jose';
-import { middleware } from '@/middleware';
+import { proxy } from '@/proxy';
 import { signJwtToken, getJwtSecretKey } from '@/lib/auth';
 import { getSafeRedirectUrl, getRoleDashboardUrl } from '@/lib/rbac';
 import { POST as logoutPost, GET as logoutGet } from '@/app/api/auth/logout/route';
@@ -17,7 +17,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
   // 1. Logged-out user can access /login
   it('1. allows logged-out user to access /login', async () => {
     const req = new NextRequest('https://printportal.accero.app/login');
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(200);
     expect(res.headers.get('location')).toBeNull();
   });
@@ -25,7 +25,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
   // 2. Logged-out user can access /register
   it('2. allows logged-out user to access /register', async () => {
     const req = new NextRequest('https://printportal.accero.app/register');
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(200);
     expect(res.headers.get('location')).toBeNull();
   });
@@ -42,7 +42,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const req = new NextRequest('https://printportal.accero.app/login', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(307);
     expect(res.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
   });
@@ -59,7 +59,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const req = new NextRequest('https://printportal.accero.app/register', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const res = await middleware(req);
+    const res = await proxy(req);
     expect(res.status).toBe(307);
     expect(res.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
   });
@@ -76,7 +76,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const reqAdmin = new NextRequest('https://printportal.accero.app/login', {
       headers: { cookie: `auth-token=${adminToken}` },
     });
-    const resAdmin = await middleware(reqAdmin);
+    const resAdmin = await proxy(reqAdmin);
     expect(resAdmin.status).toBe(307);
     expect(resAdmin.headers.get('location')).toBe('https://printportal.accero.app/admin');
 
@@ -90,7 +90,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const reqSuper = new NextRequest('https://printportal.accero.app/login', {
       headers: { cookie: `auth-token=${superAdminToken}` },
     });
-    const resSuper = await middleware(reqSuper);
+    const resSuper = await proxy(reqSuper);
     expect(resSuper.status).toBe(307);
     expect(resSuper.headers.get('location')).toBe('https://printportal.accero.app/admin');
   });
@@ -107,7 +107,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const reqAgent = new NextRequest('https://printportal.accero.app/register', {
       headers: { cookie: `auth-token=${agentToken}` },
     });
-    const resAgent = await middleware(reqAgent);
+    const resAgent = await proxy(reqAgent);
     expect(resAgent.status).toBe(307);
     expect(resAgent.headers.get('location')).toBe('https://printportal.accero.app/support');
 
@@ -121,7 +121,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const reqManager = new NextRequest('https://printportal.accero.app/register', {
       headers: { cookie: `auth-token=${managerToken}` },
     });
-    const resManager = await middleware(reqManager);
+    const resManager = await proxy(reqManager);
     expect(resManager.status).toBe(307);
     expect(resManager.headers.get('location')).toBe('https://printportal.accero.app/support');
   });
@@ -147,14 +147,14 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const protectedReq = new NextRequest('https://printportal.accero.app/dashboard', {
       headers: { cookie: `auth-token=${expiredToken}` },
     });
-    const protectedRes = await middleware(protectedReq);
+    const protectedRes = await proxy(protectedReq);
     expect(protectedRes.status).toBe(200);
 
     // On auth page: permits viewing login without destroying cookies
     const loginReq = new NextRequest('https://printportal.accero.app/login', {
       headers: { cookie: `auth-token=${expiredToken}` },
     });
-    const loginRes = await middleware(loginReq);
+    const loginRes = await proxy(loginReq);
     expect(loginRes.status).toBe(200);
   });
 
@@ -165,24 +165,24 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const protectedReq = new NextRequest('https://printportal.accero.app/dashboard', {
       headers: { cookie: `auth-token=${invalidToken}` },
     });
-    const protectedRes = await middleware(protectedReq);
+    const protectedRes = await proxy(protectedReq);
     expect(protectedRes.status).toBe(200);
 
     const loginReq = new NextRequest('https://printportal.accero.app/login', {
       headers: { cookie: `auth-token=${invalidToken}` },
     });
-    const loginRes = await middleware(loginReq);
+    const loginRes = await proxy(loginReq);
     expect(loginRes.status).toBe(200);
   });
 
   // 9. Missing cookie allows authentication pages
   it('9. allows access to /login and /register when cookie is missing', async () => {
     const loginReq = new NextRequest('https://printportal.accero.app/login');
-    const loginRes = await middleware(loginReq);
+    const loginRes = await proxy(loginReq);
     expect(loginRes.status).toBe(200);
 
     const regReq = new NextRequest('https://printportal.accero.app/register');
-    const regRes = await middleware(regReq);
+    const regRes = await proxy(regReq);
     expect(regRes.status).toBe(200);
   });
 
@@ -226,49 +226,49 @@ describe('Authentication & Role-Based Redirect Engine', () => {
     const loopReq1 = new NextRequest('https://printportal.accero.app/login?returnTo=/login', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const loopRes1 = await middleware(loopReq1);
+    const loopRes1 = await proxy(loopReq1);
     expect(loopRes1.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
 
     // Loop Prevention: returnTo pointing to /register
     const loopReq2 = new NextRequest('https://printportal.accero.app/login?returnTo=/register', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const loopRes2 = await middleware(loopReq2);
+    const loopRes2 = await proxy(loopReq2);
     expect(loopRes2.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
 
     // Open Redirect Prevention: absolute URL to external evil site
     const evilReq1 = new NextRequest('https://printportal.accero.app/login?returnTo=https://evil.com', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const evilRes1 = await middleware(evilReq1);
+    const evilRes1 = await proxy(evilReq1);
     expect(evilRes1.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
 
     // Open Redirect Prevention: protocol-relative URL
     const evilReq2 = new NextRequest('https://printportal.accero.app/login?returnTo=//attacker.com/steal', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const evilRes2 = await middleware(evilReq2);
+    const evilRes2 = await proxy(evilReq2);
     expect(evilRes2.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
 
     // Open Redirect Prevention: backslash bypass
     const evilReq3 = new NextRequest('https://printportal.accero.app/login?returnTo=/\\attacker.com', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const evilRes3 = await middleware(evilReq3);
+    const evilRes3 = await proxy(evilReq3);
     expect(evilRes3.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
 
     // Valid internal returnTo: preserved safely
     const validReturnReq = new NextRequest('https://printportal.accero.app/login?returnTo=/wallet', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const validReturnRes = await middleware(validReturnReq);
+    const validReturnRes = await proxy(validReturnReq);
     expect(validReturnRes.headers.get('location')).toBe('https://printportal.accero.app/wallet');
 
     // Role boundary on returnTo: normal user trying to return to /admin falls back to /dashboard
     const unauthorizedReturnReq = new NextRequest('https://printportal.accero.app/login?returnTo=/admin', {
       headers: { cookie: `auth-token=${token}` },
     });
-    const unauthorizedReturnRes = await middleware(unauthorizedReturnReq);
+    const unauthorizedReturnRes = await proxy(unauthorizedReturnReq);
     expect(unauthorizedReturnRes.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
   });
 
@@ -276,7 +276,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
   describe('13. Homepage (/) authentication redirect policy', () => {
     it('allows unauthenticated visitor to view homepage (/) without redirect', async () => {
       const req = new NextRequest('https://printportal.accero.app/');
-      const res = await middleware(req);
+      const res = await proxy(req);
       expect(res.status).toBe(200);
       expect(res.headers.get('location')).toBeNull();
     });
@@ -292,7 +292,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
       const req = new NextRequest('https://printportal.accero.app/', {
         headers: { cookie: `auth-token=${token}` },
       });
-      const res = await middleware(req);
+      const res = await proxy(req);
       expect(res.status).toBe(307);
       expect(res.headers.get('location')).toBe('https://printportal.accero.app/dashboard');
     });
@@ -308,7 +308,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
       const req = new NextRequest('https://printportal.accero.app/', {
         headers: { cookie: `auth-token=${adminToken}` },
       });
-      const res = await middleware(req);
+      const res = await proxy(req);
       expect(res.status).toBe(307);
       expect(res.headers.get('location')).toBe('https://printportal.accero.app/admin');
     });
@@ -324,7 +324,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
       const req = new NextRequest('https://printportal.accero.app/', {
         headers: { cookie: `auth-token=${supportToken}` },
       });
-      const res = await middleware(req);
+      const res = await proxy(req);
       expect(res.status).toBe(307);
       expect(res.headers.get('location')).toBe('https://printportal.accero.app/support');
     });
@@ -341,7 +341,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
       const servicesReq = new NextRequest('https://printportal.accero.app/services/pan-card-printing', {
         headers: { cookie: `auth-token=${token}` },
       });
-      const servicesRes = await middleware(servicesReq);
+      const servicesRes = await proxy(servicesReq);
       expect(servicesRes.status).toBe(200);
       expect(servicesRes.headers.get('location')).toBeNull();
 
@@ -349,7 +349,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
       const pricingReq = new NextRequest('https://printportal.accero.app/pricing', {
         headers: { cookie: `auth-token=${token}` },
       });
-      const pricingRes = await middleware(pricingReq);
+      const pricingRes = await proxy(pricingReq);
       expect(pricingRes.status).toBe(200);
       expect(pricingRes.headers.get('location')).toBeNull();
 
@@ -357,7 +357,7 @@ describe('Authentication & Role-Based Redirect Engine', () => {
       const toolsReq = new NextRequest('https://printportal.accero.app/tools/cr80-card-size-calculator', {
         headers: { cookie: `auth-token=${token}` },
       });
-      const toolsRes = await middleware(toolsReq);
+      const toolsRes = await proxy(toolsReq);
       expect(toolsRes.status).toBe(200);
       expect(toolsRes.headers.get('location')).toBeNull();
     });
@@ -380,14 +380,14 @@ describe('Authentication & Role-Based Redirect Engine', () => {
       const expiredReq = new NextRequest('https://printportal.accero.app/', {
         headers: { cookie: `auth-token=${expiredToken}` },
       });
-      const expiredRes = await middleware(expiredReq);
+      const expiredRes = await proxy(expiredReq);
       expect(expiredRes.status).toBe(200);
       expect(expiredRes.headers.get('location')).toBeNull();
 
       const invalidReq = new NextRequest('https://printportal.accero.app/', {
         headers: { cookie: 'auth-token=malformed.invalid.token' },
       });
-      const invalidRes = await middleware(invalidReq);
+      const invalidRes = await proxy(invalidReq);
       expect(invalidRes.status).toBe(200);
       expect(invalidRes.headers.get('location')).toBeNull();
     });

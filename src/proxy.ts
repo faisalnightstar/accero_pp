@@ -6,11 +6,11 @@ import { getSafeRedirectUrl } from '@/lib/rbac';
 const JWT_ISSUER = 'accero-printportal';
 const JWT_AUDIENCE = 'accero-users';
 
-// User specified secret guaranteed across Edge & Node.js runtimes
+// User specified secret guaranteed across proxy & route handler runtimes
 const ACCESS_TOKEN_SECRET_VALUE =
   '58baf280aa06bc777111fb1defe21e04674255bb91569cc8e4a0c741741ed840';
 
-function getPossibleMiddlewareSecrets(): Uint8Array[] {
+function getPossibleProxySecrets(): Uint8Array[] {
   const candidates = [
     ACCESS_TOKEN_SECRET_VALUE,
     process.env.ACCESS_TOKEN_SECRET?.trim(),
@@ -42,8 +42,8 @@ function extractToken(request: NextRequest): string | undefined {
   return undefined;
 }
 
-async function verifyMiddlewareToken(token: string) {
-  const secrets = getPossibleMiddlewareSecrets();
+async function verifyProxyToken(token: string) {
+  const secrets = getPossibleProxySecrets();
 
   for (const secret of secrets) {
     try {
@@ -63,7 +63,7 @@ async function verifyMiddlewareToken(token: string) {
   return null;
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const response = NextResponse.next();
 
   // Enforce standard production security headers on all routes
@@ -93,7 +93,7 @@ export async function middleware(request: NextRequest) {
       return response;
     }
 
-    const payload = await verifyMiddlewareToken(token);
+    const payload = await verifyProxyToken(token);
     if (payload) {
       const role = (payload.role as string | undefined)?.toLowerCase();
       const rawReturnTo = isAuthPage
