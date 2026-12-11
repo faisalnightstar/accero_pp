@@ -23,6 +23,8 @@ export default function robots(): MetadataRoute.Robots {
     new Set([
       ...CANONICAL_PUBLIC_ROUTES.map((r) => r.path),
       ...STATIC_VERIFICATION_ALLOWANCES,
+      '/api/og',
+      '/api/og/*',
       '/services/*',
       '/features/*',
       '/solutions/*',

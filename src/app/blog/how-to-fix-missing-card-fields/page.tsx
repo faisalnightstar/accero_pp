@@ -237,11 +237,11 @@ export default function HowToFixMissingCardFieldsPage() {
               </p>
               <div className="pt-2">
                 <Link
-                  href="/studio"
+                  href="/register"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-blue-700 font-bold text-sm shadow hover:bg-blue-50 transition-all"
                 >
                   <Eye className="w-4 h-4" />
-                  <span>Launch Live Card Studio</span>
+                  <span>Start Free Card Studio</span>
                 </Link>
               </div>
             </div>

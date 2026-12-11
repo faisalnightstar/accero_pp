@@ -219,6 +219,45 @@ export default function DocumentLookupFeaturePage() {
             </div>
           </section>
 
+          {/* Validation & Provider Failover Mechanics */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <h2 className="text-2xl font-bold text-[#1D3557]">
+              Strict Client-Side Syntax Validation &amp; Multi-Gateway Timeout Protection
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              During peak government portal hours—especially between 10:00 AM and 4:00 PM IST—external verification APIs frequently throttle requests or drop packets mid-lookup. Accero PrintPortal eliminates manual retries and wasted operator credits through pre-flight format checks (such as 10-character PAN regex validation, Verhoeff checksum verification on 12-digit Aadhaar IDs, EPIC constituency format normalization, and Parivahan DL/RC vehicle pattern checks) combined with server-side ACID balance protection.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600">
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Instant Amber Review on Partial Data</h3>
+                <p className="leading-relaxed">
+                  Even when an external database omits legacy fields such as blood group, father&apos;s Hindi transliteration, or high-resolution photo thumbnails, the payload hands off directly into our{' '}
+                  <Link href="/features/document-editing" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Split-Screen Live Studio
+                  </Link>{' '}
+                  so you can supply missing details before printing.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Zero-Deduction Safety &amp; Manual Fallback</h3>
+                <p className="leading-relaxed">
+                  Under our{' '}
+                  <Link href="/refund-policy" className="text-[#8B1E2D] font-semibold hover:underline">
+                    zero-risk rollback guarantee
+                  </Link>
+                  , timed-out upstream queries automatically reverse within milliseconds, letting you switch into Manual Draft Mode for any{' '}
+                  <Link href="/services/ration-card-printing" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Ration Card
+                  </Link>{' '}
+                  or{' '}
+                  <Link href="/farmer-id-printing-for-csc" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Farmer ID workflow
+                  </Link>.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">

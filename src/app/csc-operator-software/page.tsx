@@ -258,10 +258,10 @@ export default function CscOperatorSoftwarePage() {
                 Register Free Kiosk Account
               </Link>
               <Link
-                href="/studio"
+                href="/services"
                 className="px-8 py-4 rounded-xl bg-teal-800/80 hover:bg-teal-900 text-white font-bold text-sm border border-teal-400/40 transition-all"
               >
-                Test Live Studio
+                Browse Card Formats
               </Link>
             </div>
           </section>

@@ -218,12 +218,12 @@ export default function FarmerIdPrintingForCscPage() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Button
-                  href="/studio?type=farmer"
+                  href="/register"
                   variant="primary"
                   size="lg"
                   icon={<Printer className="w-5 h-5" />}
                 >
-                  Open Farmer Card Studio
+                  Start Farmer Card Studio Free
                 </Button>
                 <Button
                   href="/register"

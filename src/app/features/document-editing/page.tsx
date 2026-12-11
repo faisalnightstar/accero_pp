@@ -197,6 +197,40 @@ export default function DocumentEditingFeaturePage() {
             </div>
           </section>
 
+          {/* How Missing-Field Validation Prevents Wasted PVC Cards */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <h2 className="text-2xl font-bold text-[#1D3557]">
+              Eliminate Blank Fields Before Sending a Single Card to Your Tray
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Upstream identity APIs frequently return incomplete JSON responses—for example, a PAN response missing a signature thumbnail, a Driving Licence record missing the blood group or non-transport validity date, or an older Voter EPIC entry lacking Hindi transliteration. In legacy print portals, those blanks print straight onto physical PVC plastic, wasting ₹15–₹25 blanks and forcing awkward apologies at the counter.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600">
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Side-by-Side Real-Time Synchronization</h3>
+                <p className="leading-relaxed">
+                  The left pane lists structured demographic inputs alongside amber highlighting on empty or unverified fields, while the right pane renders the exact ISO/IEC 7810 ID-1 front and back template in real time. Fix spelling, upload scanned customer portraits, or switch layouts before saving to your{' '}
+                  <Link href="/features/document-management" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Saved Document Vault
+                  </Link>.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Seamless Fallback to Manual Draft Mode</h3>
+                <p className="leading-relaxed">
+                  Even when upstream verification servers are temporarily congested, operators can enter verified customer details directly inside Manual Studio mode without workflow interruption. Explore our step-by-step walkthrough in{' '}
+                  <Link href="/blog/how-to-fix-missing-card-fields" className="text-[#8B1E2D] font-semibold hover:underline">
+                    How to Fix Missing Card Fields Before Printing
+                  </Link>{' '}
+                  or review all{' '}
+                  <Link href="/csc-print-portal" className="text-[#8B1E2D] font-semibold hover:underline">
+                    CSC Print Portal capabilities
+                  </Link>.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">

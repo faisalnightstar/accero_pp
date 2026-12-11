@@ -431,10 +431,10 @@ export default function WhatIsPrintPortalArticlePage() {
                 Create Free Operator Account
               </Link>
               <Link
-                href="/studio"
+                href="/services"
                 className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-all"
               >
-                Launch Studio Demo
+                Explore All 7 Card Workflows
               </Link>
             </div>
           </div>

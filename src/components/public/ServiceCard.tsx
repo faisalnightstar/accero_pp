@@ -116,14 +116,14 @@ export function ServiceCard({ service, className = '' }: ServiceCardProps) {
             Details
           </Button>
           <Button
-            href={`/studio?type=${service.docType || service.id.toLowerCase()}`}
+            href="/register"
             variant="primary"
             size="sm"
             className="w-full text-[11px]"
             icon={<ArrowRight className="w-3 h-3" />}
             iconPosition="right"
           >
-            Format
+            Start Format
           </Button>
         </div>
       </div>

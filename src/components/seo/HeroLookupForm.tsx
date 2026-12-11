@@ -113,12 +113,13 @@ export default function HeroLookupForm({
               </span>
             )}
           </span>
-          <a
-            href={`/studio?type=${docType}`}
-            className="text-slate-400 hover:text-white transition-colors underline underline-offset-2"
+          <button
+            type="button"
+            onClick={() => router.push(`/studio?type=${docType}`)}
+            className="text-slate-400 hover:text-white transition-colors underline underline-offset-2 cursor-pointer"
           >
             Manual Entry Studio (₹5)
-          </a>
+          </button>
         </div>
       </div>
     </form>

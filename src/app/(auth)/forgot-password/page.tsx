@@ -4,10 +4,11 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import ForgotPasswordForm from './ForgotPasswordForm';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Reset Password & Account Recovery | Accero PrintPortal',
+  title: 'Reset Password & Account Recovery',
   description:
     'Recover your Accero PrintPortal operator account password via registered mobile number or email.',
   path: '/forgot-password',
+  noIndex: true,
   keywords: [
     'print portal password reset',
     'indiprint portal forgot password',

@@ -399,9 +399,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           {/* Final CTA */}
           <CTASection
             title={`Ready to Print Official-Standard ${config.shortTitle} Cards?`}
-            description={`Launch the split-screen studio to preview your ${config.shortTitle} template, detect missing data, and export high-DPI prints.`}
-            primaryButtonText="Open in Studio"
-            primaryButtonHref={`/studio?type=${config.docType}`}
+            description={`Create a free operator account to preview your ${config.shortTitle} template, detect missing data, and export high-DPI prints.`}
+            primaryButtonText="Start Formatting Free"
+            primaryButtonHref="/register"
           />
         </div>
       </div>

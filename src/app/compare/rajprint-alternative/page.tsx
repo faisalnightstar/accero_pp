@@ -31,7 +31,7 @@ import {
 } from '@/lib/seo/structuredData';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'RajPrint Alternative in India | Compare Accero PrintPortal',
+  title: 'RajPrint Alternative in India',
   description:
     'Looking for an alternative to RajPrint (rajprint.co.in)? Compare Accero PrintPortal: instant free signup, live split-screen missing data alerts, ₹0 lifetime reprints, and ISO PVC card printing.',
   path: '/compare/rajprint-alternative',

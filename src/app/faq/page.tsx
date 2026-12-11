@@ -207,6 +207,42 @@ export default function FaqPage() {
             <span className="text-[#8B1E2D] font-mono">Q:</span>
           </div>
 
+          {/* Operator Onboarding & Troubleshooting Reference */}
+          <section className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xs space-y-4">
+            <h2 className="text-lg font-bold text-[#1D3557]">
+              Complete Operator Checklist: Registration to First PVC Card Print
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              New cyber cafe owners, CSC VLEs, and commercial print counter staff can move from sign-up to calibrated CR80 PVC output in under five minutes by following these four verification steps:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+                <h3 className="font-bold text-[#1D3557]">1. Free Account &amp; Instant UPI Wallet</h3>
+                <p className="leading-relaxed">
+                  Register at zero cost, top up only what you need via Paytm UPI QR, and stay protected by automatic atomic rollback on timeouts (<Link href="/refund-policy" className="text-[#8B1E2D] font-semibold hover:underline">view refund policy</Link>).
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+                <h3 className="font-bold text-[#1D3557]">2. Split-Screen Review Before Printing</h3>
+                <p className="leading-relaxed">
+                  Inspect amber missing-field warnings for father&apos;s name, portrait photo, signature, or Devanagari address before committing ink or thermal ribbon to plastic PVC stock.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+                <h3 className="font-bold text-[#1D3557]">3. Verify Inkjet or Thermal Scale (100%)</h3>
+                <p className="leading-relaxed">
+                  Use our <Link href="/tools/cr80-card-size-calculator" className="text-[#8B1E2D] font-semibold hover:underline">CR80 Card Size Calculator</Link> and <Link href="/csc-print-portal" className="text-[#8B1E2D] font-semibold hover:underline">CSC Print Portal guide</Link> to confirm zero-margin 85.60 × 53.98 mm print scale.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+                <h3 className="font-bold text-[#1D3557]">4. Re-Print Anytime at ₹0 From History</h3>
+                <p className="leading-relaxed">
+                  Need another copy of a formatted <Link href="/services" className="text-[#8B1E2D] font-semibold hover:underline">PAN, Aadhaar, Voter, DL, RC, Ration, or Farmer card</Link>? Open your Saved Vault and re-print for ₹0.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* Quick Help Pillars */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
             <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
@@ -235,7 +271,7 @@ export default function FaqPage() {
               <p className="text-[11px] text-slate-600 leading-normal">
                 Learn how customer data is isolated, encrypted, and handled under DPDP compliance.
               </p>
-              <Link href="/privacy" className="text-[11px] font-bold text-[#8B1E2D] hover:underline inline-block pt-1">
+              <Link href="/privacy-policy" className="text-[11px] font-bold text-[#8B1E2D] hover:underline inline-block pt-1">
                 Review Privacy Policy →
               </Link>
             </div>

@@ -737,7 +737,7 @@ export default function SkPrintPortalAlternativePage() {
                 <span>Get Help Switching to Accero</span>
               </Link>
               <Link
-                href="/support/knowledge-base"
+                href="/resources"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition-all"
               >
                 <span>Browse Technical Knowledge Base</span>

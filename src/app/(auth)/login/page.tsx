@@ -7,10 +7,11 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import LoginForm from './LoginForm';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Operator Login | Accero PrintPortal – Access CSC & Cyber Cafe Card Studio',
+  title: 'Operator Login | Access CSC & Cyber Cafe Card Studio',
   description:
     'Sign in to Accero PrintPortal. Access your operator wallet, document lookup cascade, live CR80 split-screen card editor, and free lifetime reprints.',
   path: '/login',
+  noIndex: true,
   keywords: [
     'print portal login',
     'csc print portal login',

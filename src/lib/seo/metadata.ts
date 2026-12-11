@@ -23,7 +23,7 @@ function normalizeChildTitle(rawTitle: string, path: string): string {
   const trimmed = rawTitle.trim();
   if (path === '/') return trimmed;
   return trimmed
-    .replace(/\s*[|–-]\s*Accero\s+PrintPortal(?:\s+Comparison)?\s*$/i, '')
+    .replace(/\s*[|–-]\s*(?:Compare\s+)?Accero\s+PrintPortal(?:\s+(?:Comparison|&.+))?\s*$/i, '')
     .replace(/\s*[|–-]\s*Accero\s*$/i, '')
     .trim();
 }

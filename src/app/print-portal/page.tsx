@@ -185,12 +185,12 @@ export default function PrintPortalPillarPage() {
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Button
-                  href="/studio"
+                  href="/register"
                   variant="primary"
                   size="md"
                   icon={<Eye className="w-4 h-4" />}
                 >
-                  Try Split-Screen Studio
+                  Start Free Card Studio
                 </Button>
                 <Button
                   href="/pricing"

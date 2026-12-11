@@ -110,6 +110,37 @@ export default function TermsOfServicePage() {
                 These Terms are governed by the laws of India. Any disputes arising hereunder shall be subject to the exclusive jurisdiction of the competent courts in India.
               </p>
             </section>
+
+            <section className="space-y-3">
+              <h2 className="text-base font-bold text-[#1D3557]">7. Data Minimization, Ephemeral Vault Retention &amp; Account Suspension</h2>
+              <p>
+                Operator studio drafts and generated CR80 card files are processed in alignment with India&apos;s Digital Personal Data Protection (DPDP) Act principles. Temporary formatting payloads are bound strictly to your authenticated operator session via TLS 1.3 transport encryption and automatically purge under our retention schedule so third parties or unauthorized counters cannot access citizen details.
+              </p>
+              <p>
+                Accero Technologies reserves the right to suspend or permanently terminate accounts engaged in automated scraping, API abuse, shared password brokering, or unauthorized alteration of identity document fields. If your center experiences a service outage or billing question, please review our{' '}
+                <Link href="/refund-policy" className="text-[#8B1E2D] font-semibold hover:underline">
+                  Refund &amp; Cancellation Policy
+                </Link>
+                , inspect our{' '}
+                <Link href="/privacy-policy" className="text-[#8B1E2D] font-semibold hover:underline">
+                  Privacy Policy
+                </Link>
+                , or reach our desk via{' '}
+                <Link href="/contact" className="text-[#8B1E2D] font-semibold hover:underline">
+                  Operator Support Contact
+                </Link>.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-base font-bold text-[#1D3557]">8. Service Modifications &amp; Operator Compliance Updates</h2>
+              <p>
+                As statutory agencies such as UIDAI, Income Tax PAN providers, Parivahan Sarathi/Vahan, ECI, and State Food Portals update card layout conventions or barcode schemas, Accero PrintPortal periodically refines template coordinates, Verhoeff checksum validators, and split-screen missing-field checks to keep your shop compliant without disrupting existing{' '}
+                <Link href="/services" className="text-[#8B1E2D] font-semibold hover:underline">
+                  CR80 card printing workflows
+                </Link>.
+              </p>
+            </section>
           </Card>
         </div>
       </div>

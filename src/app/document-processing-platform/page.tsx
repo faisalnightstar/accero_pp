@@ -258,10 +258,10 @@ export default function DocumentProcessingPlatformPage() {
                 Create Free Operator Account
               </Link>
               <Link
-                href="/studio"
+                href="/services"
                 className="px-8 py-4 rounded-xl bg-blue-800/80 hover:bg-blue-900 text-white font-bold text-sm border border-blue-400/40 transition-all"
               >
-                Open Studio Demo
+                Explore All Card Formats
               </Link>
             </div>
           </section>

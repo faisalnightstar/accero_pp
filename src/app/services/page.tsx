@@ -23,7 +23,7 @@ import {
   Sliders,
 } from 'lucide-react';
 import { getAllServices } from '@/lib/seo/servicesData';
-import { getBaseUrl, getCanonicalUrl } from '@/lib/seo/canonical';
+import { buildPageMetadata } from '@/lib/seo/metadata';
 import {
   generateSoftwareApplicationSchema,
   generateBreadcrumbSchema,
@@ -36,10 +36,11 @@ import { CTASection } from '@/components/public/CTASection';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 
-export const metadata: Metadata = {
-  title: 'PVC Card Printing Services Directory | Accero PrintPortal',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'PVC Card Printing Services Directory',
   description:
     'Browse all official-standard preformatted PVC card printing services: PAN Card, Aadhaar Card, Voter ID (EPIC), Driving Licence (DL), Vehicle RC, Ration Card, and Farmer ID. High-DPI ISO 7810 CR80 print-ready PDF export.',
+  path: '/services',
   keywords: [
     'print portal',
     'csc print portal',
@@ -66,26 +67,8 @@ export const metadata: Metadata = {
     'pvc card printing online india',
     'cr80 pvc card printing services',
   ],
-  alternates: {
-    canonical: getCanonicalUrl('/services'),
-  },
-  openGraph: {
-    title: 'PVC Card Printing Services Directory | Accero PrintPortal',
-    description:
-      'Instant number lookup and print-ready CR80 PVC card formatting for PAN, Aadhaar, Voter, Driving Licence, Vehicle RC, and Ration Card.',
-    url: getCanonicalUrl('/services'),
-    siteName: 'Accero PrintPortal',
-    type: 'website',
-    images: [
-      {
-        url: `${getBaseUrl()}/api/og?title=${encodeURIComponent('PVC Card Printing Services Directory')}`,
-        width: 1200,
-        height: 630,
-        alt: 'PVC Card Printing Services Directory - Accero PrintPortal',
-      },
-    ],
-  },
-};
+  ogImageTitle: 'PVC Card Printing Services Directory',
+});
 
 const serviceFaqs = [
   {

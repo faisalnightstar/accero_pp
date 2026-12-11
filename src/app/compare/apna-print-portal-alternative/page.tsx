@@ -30,7 +30,7 @@ import {
 } from '@/lib/seo/structuredData';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Apna Print Portal Alternative | Compare Accero PrintPortal',
+  title: 'Apna Print Portal Alternative India',
   description:
     'Looking for an alternative to Apna Print Portal (apnaprintportal.com)? Compare Accero PrintPortal: real-time missing data alerts, automated lookups, ₹0 lifetime reprints, and exact ISO PVC card printing.',
   path: '/compare/apna-print-portal-alternative',

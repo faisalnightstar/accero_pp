@@ -220,8 +220,8 @@ export default function CscPrintPortalPage() {
                 <Button href="/register" variant="primary" size="lg" icon={<ArrowRight className="w-4 h-4" />}>
                   Register Free VLE Account
                 </Button>
-                <Button href="/studio" variant="outline" size="lg">
-                  Open Interactive Studio Demo
+                <Button href="/services" variant="outline" size="lg">
+                  Explore Card Specifications
                 </Button>
               </div>
 

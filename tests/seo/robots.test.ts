@@ -25,6 +25,9 @@ describe('Robots.txt Security & Bot Governance Policy', () => {
     STATIC_VERIFICATION_ALLOWANCES.forEach((asset) => {
       expect(starRule.allow).toContain(asset);
     });
+
+    expect(starRule.allow).toContain('/api/og');
+    expect(starRule.allow).toContain('/api/og/*');
   });
 
   it('explicitly disallows all private operator workflows and API routes for all bots', () => {

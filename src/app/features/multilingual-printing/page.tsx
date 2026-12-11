@@ -176,6 +176,45 @@ export default function MultilingualPrintingFeaturePage() {
             </div>
           </section>
 
+          {/* Typography & Legacy Script Comparison */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <h2 className="text-2xl font-bold text-[#1D3557]">
+              Why Unicode Devanagari Outperforms Legacy Kruti Dev Converters on PVC Cards
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Many cyber cafe operators across Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan, and Maharashtra run into garbled Hindi matras, broken half-letters (halants), or missing conjunct ligatures when copying citizen addresses from portals into desktop editors that depend on non-standard legacy fonts like Kruti Dev. Accero PrintPortal renders all bilingual cards directly in UTF-8 Unicode paired with high-legibility <strong>Hind</strong> and <strong>Noto Sans Devanagari</strong> font weights calibrated specifically for dark ink density on matte PVC cards.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600">
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Zero Driver-Level Glyph Substitution</h3>
+                <p className="leading-relaxed">
+                  When generating printouts for{' '}
+                  <Link href="/services/aadhaar-document-management" className="text-[#8B1E2D] font-semibold hover:underline">
+                    bilingual Aadhaar PVC formats
+                  </Link>
+                  ,{' '}
+                  <Link href="/ration-card-printing-for-csc" className="text-[#8B1E2D] font-semibold hover:underline">
+                    state NFSA Ration Cards
+                  </Link>
+                  , and{' '}
+                  <Link href="/farmer-id-printing-for-csc" className="text-[#8B1E2D] font-semibold hover:underline">
+                    AgriStack Farmer ID cards
+                  </Link>
+                  , Unicode outlines render identically across Windows 10/11 Chrome, Edge, and exported PDFs without installing third-party system font packs.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Safe Long-Address Auto-Scaling</h3>
+                <p className="leading-relaxed">
+                  Rural village, tehsil, post-office, and pin-code strings often overflow static card boxes. Our dual-language studio layout automatically manages line wrapping so bilingual customer names and full addresses never clip over QR codes or portrait frames. Read more in our{' '}
+                  <Link href="/blog/multilingual-document-printing-guide" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Multilingual Document Printing Guide
+                  </Link>.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">

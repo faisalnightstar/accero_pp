@@ -179,6 +179,41 @@ export default function DocumentManagementFeaturePage() {
             </div>
           </section>
 
+          {/* Vault Workflow & Retention Breakdown */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <h2 className="text-2xl font-bold text-[#1D3557]">
+              How Saved Card Vault Workflows Cut Daily Cyber Cafe Overhead
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              In busy Indian cyber cafes and Common Service Centres (CSC VLE kiosks), returning citizens frequently ask for a duplicate laminated or PVC copy of a card printed weeks earlier—either because a wallet card was misplaced, cracked, or needed minor corrections such as replacing an unclear portrait photograph. Traditional pay-per-click portals discard sessions once the PDF closes, forcing the operator to re-enter identifiers and pay the generation fee a second time.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600">
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">1. Instant Edit-and-Reprint Without Re-Billing</h3>
+                <p className="leading-relaxed">
+                  Reopen any saved PAN, Aadhaar, Voter ID, Driving Licence, Vehicle RC, Ration Card, or Farmer ID record straight inside the{' '}
+                  <Link href="/features/document-editing" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Split-Screen Live Studio
+                  </Link>
+                  , update an address spelling or portrait crop, and generate a crisp new print run at ₹0 software cost.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">2. Filterable Counter Ledger &amp; Audit History</h3>
+                <p className="leading-relaxed">
+                  Multi-operator centres can review chronological document creation logs, verify exact lookup deductions under our{' '}
+                  <Link href="/refund-policy" className="text-[#8B1E2D] font-semibold hover:underline">
+                    zero-risk rollback policy
+                  </Link>
+                  , and manage shift handovers across counters using{' '}
+                  <Link href="/csc-operator-software" className="text-[#8B1E2D] font-semibold hover:underline">
+                    CSC operator software controls
+                  </Link>.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">

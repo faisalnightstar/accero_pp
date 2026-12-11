@@ -28,7 +28,7 @@ import {
 } from '@/lib/seo/structuredData';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'DocPrint Alternative | Compare Accero PrintPortal & DocPrint Shop',
+  title: 'DocPrint Shop Alternative in India',
   description:
     'Looking for an alternative to DocPrint Shop (docprint.shop)? Compare Accero PrintPortal: live split-screen missing data alerts, ₹0 lifetime reprints, atomic wallet rollback, and ISO PVC card printing.',
   path: '/compare/docprint-alternative',

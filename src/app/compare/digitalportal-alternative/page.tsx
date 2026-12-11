@@ -28,7 +28,7 @@ import {
 } from '@/lib/seo/structuredData';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Digital Portal Alternative in India | Compare Accero PrintPortal',
+  title: 'Digital Portal Alternative in India',
   description:
     "Looking for an alternative to Digital Portal? Compare Accero PrintPortal's document processing, PAN, Voter, Aadhaar and PVC card workflows, pricing and operator features.",
   path: '/compare/digitalportal-alternative',
@@ -233,11 +233,11 @@ export default function DigitalPortalAlternativePage() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/studio"
+                  href="/services"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border border-slate-300 shadow-sm transition-all"
                 >
                   <Eye className="w-4 h-4" />
-                  Try Live Studio Demo
+                  View Card Specifications
                 </Link>
               </div>
 

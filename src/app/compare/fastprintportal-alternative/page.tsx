@@ -232,11 +232,11 @@ export default function FastPrintPortalAlternativePage() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/studio"
+                  href="/services"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border border-slate-300 shadow-sm transition-all"
                 >
                   <Eye className="w-4 h-4" />
-                  Test Live Split-Screen Studio
+                  View All 7 Card Specifications
                 </Link>
               </div>
 
@@ -466,10 +466,10 @@ export default function FastPrintPortalAlternativePage() {
                 Create Free Operator Account
               </Link>
               <Link
-                href="/studio"
+                href="/pricing"
                 className="px-8 py-4 rounded-xl bg-blue-800/80 hover:bg-blue-900 text-white font-bold text-sm border border-blue-400/40 transition-all"
               >
-                Try Live Studio
+                Compare Operator Pricing
               </Link>
             </div>
           </section>

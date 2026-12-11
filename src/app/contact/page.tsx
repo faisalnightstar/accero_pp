@@ -150,15 +150,83 @@ export default function ContactPage() {
 
             {/* Contact Form Container */}
             <div className="md:col-span-7 bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm space-y-6">
-              <div>
-                <h2 className="text-xl font-bold text-[#1D3557]">Send Us a Direct Message</h2>
-                <p className="text-xs text-slate-500 mt-1">
-                  Fill in your details below and an operator specialist will review your inquiry.
-                </p>
+                <div>
+                  <h2 className="text-xl font-bold text-[#1D3557]">Send Us a Direct Message</h2>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Fill in your details below and an operator specialist will review your inquiry.
+                  </p>
+                </div>
+                <ContactForm />
               </div>
-              <ContactForm />
             </div>
-          </div>
+
+          {/* Dedicated Assistance Workflows for Operators */}
+          <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-2.5">
+              <h2 className="text-base font-bold text-[#1D3557]">Printer &amp; Tray Calibration Help</h2>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Experiencing 1–2 mm border shift on your Epson L805, L8050, Canon G570, or thermal PVC printer? Include your printer model, card tray slot (2-up or 4-up), and browser print scaling percentage when reaching out so our support desk can walk you through zero-margin CSS setup. You can also test our{' '}
+                <Link href="/tools/cr80-card-size-calculator" className="text-[#8B1E2D] font-semibold hover:underline">
+                  CR80 Card Size Calculator
+                </Link>{' '}
+                and read the{' '}
+                <Link href="/blog/pvc-card-printer-tray-guide" className="text-[#8B1E2D] font-semibold hover:underline">
+                  PVC Printer Tray Alignment Guide
+                </Link>.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-2.5">
+              <h2 className="text-base font-bold text-[#1D3557]">Wallet Recharge &amp; Ledger Disputes</h2>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Every Paytm UPI dynamic QR recharge and per-card lookup deduction is logged chronologically in your operator transaction ledger. If an external verification gateway returned no data, our ACID ledger automatically reverses the debit. For stuck UPI settlements or GST billing queries, share your registered mobile number and transaction UTR reference, and review our{' '}
+                <Link href="/refund-policy" className="text-[#8B1E2D] font-semibold hover:underline">
+                  Refund &amp; Cancellation Policy
+                </Link>.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-2.5">
+              <h2 className="text-base font-bold text-[#1D3557]">Multi-Counter &amp; CSC Bulk Onboarding</h2>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Operating multiple cyber cafe counters, Common Service Centres (CSC VLE kiosks), or a high-volume district printing hub? Tell us your monthly CR80 card volume and supported card mix—such as{' '}
+                <Link href="/csc-print-portal" className="text-[#8B1E2D] font-semibold hover:underline">
+                  CSC Print Portal workflows
+                </Link>
+                ,{' '}
+                <Link href="/farmer-id-printing-for-csc" className="text-[#8B1E2D] font-semibold hover:underline">
+                  Farmer ID printing
+                </Link>
+                , and{' '}
+                <Link href="/services" className="text-[#8B1E2D] font-semibold hover:underline">
+                  all 7 ISO 7810 ID-1 formats
+                </Link>
+                —for custom multi-desk provisioning guidance.
+              </p>
+            </div>
+          </section>
+
+          {/* What to Include in a Ticket */}
+          <section className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xs space-y-4">
+            <h2 className="text-lg font-bold text-[#1D3557]">Checklist for Faster Support Resolution</h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              To help our engineering and operator support desk resolve technical requests on the first reply, please include these non-sensitive details in your message (never paste confidential citizen identity numbers or passwords in public emails):
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <strong className="text-[#1D3557]">1. Registered Account Email / Handle:</strong> Confirms your operator counter and active ledger tier.
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <strong className="text-[#1D3557]">2. Workflow &amp; Card Format:</strong> Specify PAN, Aadhaar, Voter ID, Driving Licence, RC, Ration Card, or Farmer ID.
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <strong className="text-[#1D3557]">3. Payment UTR or Order Timestamp:</strong> Required for Paytm UPI wallet reconciliation or duplicate top-up checks.
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <strong className="text-[#1D3557]">4. Printer Model &amp; Browser Setup:</strong> Helpful when troubleshooting Chrome print dialog scale or custom tray feed offsets.
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </>

@@ -99,10 +99,59 @@ export default function RefundPolicyPage() {
               <div className="p-2 bg-amber-50 text-amber-600 rounded-lg">
                 <AlertCircle className="w-6 h-6" />
               </div>
-              <h2 className="text-xl font-bold">4. Operator Wallet Balance Inquiries</h2>
+              <h2 className="text-xl font-bold">4. Operator Wallet Balance &amp; Closure Requests</h2>
             </div>
             <p className="text-slate-700 leading-relaxed text-sm">
               Operator wallet top-up credits are intended for service utilization on the platform. In exceptional cases where duplicate payments occur or where technical service discontinuation is requested, operators may submit an account closure ticket via the support portal within 7 days of the transaction. Approved balances are refunded directly to the original UPI payment source minus standard gateway handling fees.
+            </p>
+          </Card>
+
+          {/* Card 5: Detailed Resolution SLAs & Scenario Matrix */}
+          <Card className="p-6 sm:p-8 bg-white border border-slate-200 shadow-sm rounded-xl space-y-5">
+            <h2 className="text-xl font-bold text-[#1D3557]">5. Billing &amp; Rollback Resolution Timelines</h2>
+            <p className="text-slate-700 leading-relaxed text-sm">
+              Because external identity verification portals occasionally drop connections during peak hours, Accero PrintPortal enforces strict server-side ledger rules so cyber cafes and CSC VLEs never lose money on failed lookups:
+            </p>
+            <div className="overflow-x-auto border border-slate-200 rounded-xl">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead className="bg-slate-100 text-[#1D3557]">
+                  <tr>
+                    <th className="p-3 font-bold border-b border-slate-200">Transaction Scenario</th>
+                    <th className="p-3 font-bold border-b border-slate-200">Ledger Handling</th>
+                    <th className="p-3 font-bold border-b border-slate-200">Resolution Time</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-700">
+                  <tr>
+                    <td className="p-3 font-semibold">Upstream lookup timeout / HTTP 5xx</td>
+                    <td className="p-3">Automatic atomic rollback; ₹0 deducted from operator balance</td>
+                    <td className="p-3 font-semibold text-emerald-700">Instant (Real-time)</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-semibold">Partial record with missing fields</td>
+                    <td className="p-3">Loaded directly into Split-Screen Studio for manual completion; free unlimited edits</td>
+                    <td className="p-3 font-semibold">Instant</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-semibold">Printer jam or duplicate print needed</td>
+                    <td className="p-3">Re-download &amp; re-print anytime from your Saved Card Vault</td>
+                    <td className="p-3 font-semibold text-emerald-700">₹0 Lifetime Reprints</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-semibold">Duplicate UPI recharge or pending gateway hold</td>
+                    <td className="p-3">Reconciled with Paytm/UPI UTR reference via Support Ticket</td>
+                    <td className="p-3 font-semibold">24–48 Business Hours</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 font-semibold">Unused balance refund on account closure</td>
+                    <td className="p-3">Verified unspent wallet credit reversed to original UPI bank account</td>
+                    <td className="p-3 font-semibold">5–7 Working Days</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Before contacting support for a failed lookup, check your <Link href="/features/wallet-management" className="text-[#8B1E2D] font-semibold hover:underline">Operator Wallet Ledger</Link> and browse our <Link href="/pricing" className="text-[#8B1E2D] font-semibold hover:underline">transparent per-card rate card</Link> or <Link href="/faq" className="text-[#8B1E2D] font-semibold hover:underline">Operator FAQ</Link>. Operators transitioning from legacy portals can also compare our zero-deduction rollback architecture on our <Link href="/csc-print-portal" className="text-[#8B1E2D] font-semibold hover:underline">CSC Print Portal overview</Link>.
             </p>
           </Card>
 

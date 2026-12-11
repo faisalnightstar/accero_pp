@@ -7,10 +7,11 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import RegisterForm from './RegisterForm';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Operator Registration | Accero PrintPortal – Free Instant VLE Signup',
+  title: 'Operator Registration | Free Instant VLE Signup',
   description:
     'Create your free Accero PrintPortal operator account. Zero upfront fees, instant UPI wallet activation, and access to all 7 official PVC card formats.',
   path: '/register',
+  noIndex: true,
   keywords: [
     'print portal registration',
     'csc print portal registration',

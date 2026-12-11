@@ -157,11 +157,11 @@ export default function PvcCardPrintingSoftwarePage() {
 
               <div className="flex flex-wrap items-center gap-4 pt-4">
                 <Link
-                  href="/studio"
+                  href="/register"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>Launch Live Card Studio</span>
+                  <span>Start Free Card Studio</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
@@ -319,10 +319,10 @@ export default function PvcCardPrintingSoftwarePage() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <Link
-                href="/studio"
+                href="/tools/cr80-card-size-calculator"
                 className="px-8 py-4 rounded-xl bg-white text-blue-700 font-extrabold text-sm shadow-md hover:bg-blue-50 transition-all"
               >
-                Open Studio Demo
+                CR80 Tray Calibration Tool
               </Link>
               <Link
                 href="/register"

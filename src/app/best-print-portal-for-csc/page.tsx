@@ -181,11 +181,11 @@ export default function BestPrintPortalForCscPage() {
                   Start Free VLE Account
                 </Button>
                 <Button
-                  href="/studio"
+                  href="/services"
                   variant="outline"
                   size="md"
                 >
-                  Test Split-Screen Studio
+                  Explore Card Specifications
                 </Button>
               </div>
 

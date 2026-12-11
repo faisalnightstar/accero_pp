@@ -178,6 +178,41 @@ export default function PrintingShopsSolutionPage() {
             </div>
           </section>
 
+          {/* High-Throughput Counter Architecture for Commercial Print Shops */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <h2 className="text-2xl font-bold text-[#1D3557]">
+              Why Commercial Print Shops Standardize on Accero CR80 Templates
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Commercial photo studios, Xerox hubs, and specialized PVC badge shops handle mixed daily print queues—ranging from walk-in citizen ID reprints to corporate and institutional card runs. Spending 10–15 minutes per customer manually positioning layers in Photoshop or CorelDRAW crushes counter profitability. Accero PrintPortal replaces manual template slicing with deterministic millimeter-locked web canvases and instant 300+ DPI exports.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600">
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Thermal Ribbon &amp; Pigment Ink Consistency</h3>
+                <p className="leading-relaxed">
+                  Whether your shop runs Zebra ZC300 / Evolis Primacy dye-sublimation printers or multi-card Epson L805 / L8050 pigment inkjet trays, our{' '}
+                  <Link href="/features/document-printing" className="text-[#8B1E2D] font-semibold hover:underline">
+                    CR80 Print Engine
+                  </Link>{' '}
+                  outputs high-contrast scannable QR codes, micro-chip overlays, and accurate border safety offsets tested with our{' '}
+                  <Link href="/tools/cr80-card-size-calculator" className="text-[#8B1E2D] font-semibold hover:underline">
+                    CR80 Size &amp; PPI Calculator
+                  </Link>.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Full 7-Card Catalog &amp; ₹0 Reprint Margin</h3>
+                <p className="leading-relaxed">
+                  Consolidate PAN, Aadhaar, Voter EPIC, Driving Licence, Vehicle RC, Ration Card, and Farmer ID formatting into one{' '}
+                  <Link href="/pvc-card-printing-software" className="text-[#8B1E2D] font-semibold hover:underline">
+                    unified PVC card printing software
+                  </Link>{' '}
+                  workspace with <Link href="/pricing" className="text-[#8B1E2D] font-semibold hover:underline">transparent pay-per-card pricing</Link> and ₹0 repeat customer reprints from archive.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">

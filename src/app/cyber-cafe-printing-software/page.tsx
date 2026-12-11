@@ -228,8 +228,8 @@ export default function CyberCafePrintingSoftwarePage() {
                 <Button href="/register" variant="primary" size="lg" icon={<ArrowRight className="w-4 h-4" />}>
                   Create Free Cyber Cafe Account
                 </Button>
-                <Button href="/studio" variant="outline" size="lg">
-                  Open Interactive Studio
+                <Button href="/services" variant="outline" size="lg">
+                  Explore All 7 Card Formats
                 </Button>
               </div>
 

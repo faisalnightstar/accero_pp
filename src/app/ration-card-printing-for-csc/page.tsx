@@ -206,12 +206,12 @@ export default function RationCardPrintingForCscPage() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Button
-                  href="/studio?type=ration"
+                  href="/register"
                   variant="primary"
                   size="lg"
                   icon={<Printer className="w-5 h-5" />}
                 >
-                  Open Ration Card Studio
+                  Start Ration Card Studio Free
                 </Button>
                 <Button
                   href="/register"

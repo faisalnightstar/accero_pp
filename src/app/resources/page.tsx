@@ -44,6 +44,15 @@ export const metadata: Metadata = buildPageMetadata({
 
 const resources = [
   {
+    slug: '/blog/what-is-a-digital-print-portal',
+    category: 'Platform Fundamentals',
+    title: 'What Is a Digital Print Portal? Complete Guide for CSC Operators & Cyber Cafes',
+    description:
+      'Learn how modern Indian print portals handle multi-card CR80 formatting, missing-field detection, atomic wallet rollbacks, and direct PVC tray printing.',
+    badge: 'Cornerstone Guide',
+    readTime: '8 min read',
+  },
+  {
     slug: '/blog/cr80-card-dimensions-guide',
     category: 'Technical Specifications',
     title: 'CR80 Card Dimensions: The Complete Size & Measurement Guide',
@@ -273,6 +282,39 @@ export default function ResourcesPage() {
   }
 }`}
             </pre>
+          </div>
+
+          {/* Operator Guides, Services & Policy Directory */}
+          <div className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-5 text-left">
+            <h2 className="text-lg font-bold text-[#1D3557]">
+              Essential Workflow Hubs, Tools &amp; Billing References
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+              <Link href="/csc-print-portal" className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/40 transition-colors space-y-1">
+                <span className="font-bold text-[#1D3557] block">CSC Print Portal Overview →</span>
+                <span className="text-slate-600 block">Dedicated multi-card workspace built for Common Service Centres and VLE counters.</span>
+              </Link>
+              <Link href="/csc-operator-software" className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/40 transition-colors space-y-1">
+                <span className="font-bold text-[#1D3557] block">CSC Operator Software →</span>
+                <span className="text-slate-600 block">Queue management, saved vault records, and shift audit tracking for kiosks.</span>
+              </Link>
+              <Link href="/services" className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/40 transition-colors space-y-1">
+                <span className="font-bold text-[#1D3557] block">All 7 Card Printing Services →</span>
+                <span className="text-slate-600 block">Explore PAN, Aadhaar, Voter EPIC, DL, Vehicle RC, Ration Card &amp; Farmer ID.</span>
+              </Link>
+              <Link href="/farmer-id-printing-for-csc" className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/40 transition-colors space-y-1">
+                <span className="font-bold text-[#1D3557] block">AgriStack Farmer ID Workflow →</span>
+                <span className="text-slate-600 block">Format bilingual farmer registry cards with khata/khasra land tables.</span>
+              </Link>
+              <Link href="/tools/cr80-card-size-calculator" className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/40 transition-colors space-y-1">
+                <span className="font-bold text-[#1D3557] block">CR80 Card Size Calculator →</span>
+                <span className="text-slate-600 block">Convert 85.60 × 53.98 mm card bounds to exact pixel dimensions at any DPI.</span>
+              </Link>
+              <Link href="/refund-policy" className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/40 transition-colors space-y-1">
+                <span className="font-bold text-[#1D3557] block">Refund &amp; Timeout Rollback Policy →</span>
+                <span className="text-slate-600 block">Automatic atomic balance reversal on API timeouts and ₹0 lifetime reprints.</span>
+              </Link>
+            </div>
           </div>
 
           {/* FAQ Section */}

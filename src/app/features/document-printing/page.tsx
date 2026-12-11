@@ -180,6 +180,43 @@ export default function DocumentPrintingFeaturePage() {
             </div>
           </section>
 
+          {/* Physical Tray Alignment & DPI Calibration Specs */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <h2 className="text-2xl font-bold text-[#1D3557]">
+              ISO/IEC 7810 ID-1 Calibration Standards for Inkjet &amp; Thermal PVC Printers
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Generic browser printouts fail on physical PVC ID card trays because Chrome and Edge inject invisible header/footer margins or shrink 96 DPI web layouts to fit letter/A4 bounds. Accero PrintPortal locks card geometry to exact <strong>85.60 mm × 53.98 mm</strong> vector viewboxes with bleed-safe margins, crisp 300+ DPI embedded fonts, and optional batch spacing so operators stop wasting blank plastic stock on miscut edges.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600">
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Browser Print Dialog Checklist</h3>
+                <ul className="space-y-1.5 list-disc list-inside leading-relaxed">
+                  <li>Set Paper Size to match your Epson Tray J (A4 ID tray) or custom 85.6 × 54 mm CR80 thermal driver profile.</li>
+                  <li>Verify Scale is strictly set to <strong>100% (Actual Size)</strong>—never select &ldquo;Fit to printable area&rdquo;.</li>
+                  <li>Disable &ldquo;Headers and footers&rdquo; and enable &ldquo;Background graphics&rdquo; so official security borders render intact.</li>
+                </ul>
+              </div>
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <h3 className="text-sm font-bold text-[#1D3557]">Pre-Print Calibration &amp; Card Specs</h3>
+                <p className="leading-relaxed">
+                  Verify physical slot offsets in seconds with our interactive{' '}
+                  <Link href="/tools/cr80-card-size-calculator" className="text-[#8B1E2D] font-semibold hover:underline">
+                    CR80 Card Size &amp; DPI Calculator
+                  </Link>
+                  , inspect all 7 templates in the{' '}
+                  <Link href="/services" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Print Services Directory
+                  </Link>
+                  , or learn how tray feeds differ in our{' '}
+                  <Link href="/blog/what-is-a-digital-print-portal" className="text-[#8B1E2D] font-semibold hover:underline">
+                    Digital Print Portal Guide
+                  </Link>.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">
