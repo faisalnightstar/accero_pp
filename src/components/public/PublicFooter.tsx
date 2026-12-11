@@ -269,6 +269,11 @@ export default function PublicFooter() {
             </h4>
             <ul className="space-y-1.5">
               <li>
+                <Link href="/blog/what-is-a-digital-print-portal" className="hover:text-white transition-colors font-medium text-slate-200">
+                  What Is a Digital Print Portal?
+                </Link>
+              </li>
+              <li>
                 <Link href="/tools/cr80-card-size-calculator" className="hover:text-white transition-colors text-sky-400 font-medium">
                   CR80 Card Size Calculator
                 </Link>

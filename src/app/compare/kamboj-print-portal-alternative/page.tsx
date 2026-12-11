@@ -27,11 +27,14 @@ import {
 } from '@/lib/seo/structuredData';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Kamboj PAN Portal Alternative | Accero PrintPortal',
+  title: 'Kamboj Print Portal & PAN Portal Alternative (₹0 Signup)',
   description:
-    'Compare Kamboj PAN Portal with Accero PrintPortal. Explore registration costs, document services, PAN processing and multi-document operator workflows.',
+    'Switch from Kamboj Print Portal & Kamboj PAN Portal. Skip ₹49–₹149 fees: print PAN, Aadhaar PVC, Voter, DL & RC cards in one studio with ₹0 lifetime reprints.',
   path: '/compare/kamboj-print-portal-alternative',
   keywords: [
+    'kamboj print portal',
+    'kamboj print portal alternative',
+    'kamboj pan portal',
     'kamboj pan portal alternative',
     'kambojpanportel alternative',
     'kamboj pan portal vs Accero',
@@ -210,13 +213,13 @@ export default function KambojPanPortalAlternativePage() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Looking for an Alternative to <span className="text-blue-600">Kamboj PAN Portal</span>?
+                Alternative to <span className="text-blue-600">Kamboj Print Portal</span> &amp; Kamboj PAN Portal
               </h1>
 
               <div className="flex items-start gap-4 p-5 sm:p-6 rounded-2xl bg-slate-50/90 border border-slate-200/90 shadow-sm">
                 <div className="w-1.5 self-stretch bg-blue-600 rounded-full shrink-0" />
                 <p className="text-slate-700 text-base leading-relaxed font-medium">
-                  <strong className="text-slate-900">Accero PrintPortal</strong> is the all-in-one document processing and card tray printing software for Indian retail operators. While Kamboj PAN Portal requires upfront registration fees (₹49–₹149) and focuses narrowly on PAN cards, Accero provides a 100% free multi-document studio supporting PAN, Aadhaar PVC, Voter ID, Driving Licence, Vehicle RC, and Ration Cards.
+                  <strong className="text-slate-900">Accero PrintPortal</strong> is the all-in-one document processing and card tray printing alternative to Kamboj Print Portal (Kamboj PAN Portal). While Kamboj requires upfront registration fees (₹49–₹149) and focuses narrowly on PAN cards, Accero gives retailers 100% free signup (₹0) and a unified studio for PAN, Aadhaar PVC, Voter ID, Driving Licence, Vehicle RC, Ration, and Farmer ID cards.
                 </p>
               </div>
 

@@ -17,9 +17,9 @@ describe('Technical SEO & Public Route Indexing Architecture', () => {
   const sitemapUrls = generatedSitemap.map((item) => item.url);
 
   describe('1. Sitemap Coverage & Parity', () => {
-    it('contains all 56 genuinely public canonical website routes (52 baseline + 1 CR80 calculator + 3 search-intent expansion routes)', () => {
-      expect(CANONICAL_PUBLIC_ROUTES).toHaveLength(56);
-      expect(generatedSitemap).toHaveLength(56);
+    it('contains all 57 genuinely public canonical website routes (52 baseline + 1 CR80 calculator + 3 search-intent expansion routes + 1 refund policy)', () => {
+      expect(CANONICAL_PUBLIC_ROUTES).toHaveLength(57);
+      expect(generatedSitemap).toHaveLength(57);
     });
 
     it('ensures every sitemap URL starts with the canonical HTTPS domain', () => {

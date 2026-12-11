@@ -16,6 +16,19 @@ export interface PageMetadataOptions {
 }
 
 /**
+ * Strips redundant trailing brand suffixes on child routes because root layout.tsx
+ * applies `title.template = '%s | Accero PrintPortal'`.
+ */
+function normalizeChildTitle(rawTitle: string, path: string): string {
+  const trimmed = rawTitle.trim();
+  if (path === '/') return trimmed;
+  return trimmed
+    .replace(/\s*[|–-]\s*Accero\s+PrintPortal(?:\s+Comparison)?\s*$/i, '')
+    .replace(/\s*[|–-]\s*Accero\s*$/i, '')
+    .trim();
+}
+
+/**
  * Builds standardized, fully-qualified Metadata for public indexable pages
  */
 export function buildPageMetadata({
@@ -28,18 +41,19 @@ export function buildPageMetadata({
 }: PageMetadataOptions): Metadata {
   const baseUrl = getBaseUrl();
   const canonicalUrl = getCanonicalUrl(path);
-  const ogTitle = ogImageTitle || title;
+  const resolvedTitle = normalizeChildTitle(title, path);
+  const ogTitle = ogImageTitle || resolvedTitle;
   const ogImageUrl = `${baseUrl}/api/og?title=${encodeURIComponent(ogTitle)}`;
 
   return {
-    title,
+    title: resolvedTitle,
     description,
     keywords: keywords.length > 0 ? keywords : undefined,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title,
+      title: resolvedTitle,
       description,
       url: canonicalUrl,
       siteName: 'Accero PrintPortal',
@@ -50,13 +64,13 @@ export function buildPageMetadata({
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${title} - Accero PrintPortal`,
+          alt: `${resolvedTitle} - Accero PrintPortal`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: resolvedTitle,
       description,
       images: [ogImageUrl],
       creator: '@acceroapp',

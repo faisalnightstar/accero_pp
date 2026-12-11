@@ -63,6 +63,29 @@ describe('SEO Metadata Architecture', () => {
     });
   });
 
+  it('strips redundant trailing Accero brand suffixes on child routes to avoid duplicate template titles', () => {
+    const childMeta = buildPageMetadata({
+      title: 'CR80 Card Size Calculator | Accero PrintPortal',
+      description: 'Calculate CR80 dimensions.',
+      path: '/tools/cr80-card-size-calculator',
+    });
+    expect(childMeta.title).toBe('CR80 Card Size Calculator');
+
+    const shortBrandChild = buildPageMetadata({
+      title: 'Digital Print Portal Overview | Accero',
+      description: 'Overview page.',
+      path: '/print-portal',
+    });
+    expect(shortBrandChild.title).toBe('Digital Print Portal Overview');
+
+    const rootMeta = buildPageMetadata({
+      title: 'Accero PrintPortal – Online Print Portal & PVC Card Software',
+      description: 'Home.',
+      path: '/',
+    });
+    expect(rootMeta.title).toBe('Accero PrintPortal – Online Print Portal & PVC Card Software');
+  });
+
   it('verifies all registered public canonical routes are distinct without duplicates', () => {
     const paths = CANONICAL_PUBLIC_ROUTES.map((r) => r.path);
     const uniquePaths = new Set(paths);

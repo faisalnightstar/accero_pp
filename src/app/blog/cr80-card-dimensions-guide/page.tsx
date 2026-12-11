@@ -20,9 +20,9 @@ import {
 import { getCanonicalUrl } from '@/lib/seo/canonical';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'CR80 Card Dimensions: The Complete Size & Measurement Guide',
+  title: 'CR80 Card Size in MM, Inches & Pixels (85.60 × 53.98 mm)',
   description:
-    'Comprehensive reference on ISO/IEC 7810 ID-1 (CR80) standard card dimensions in millimeters (85.60 × 53.98 mm), inches, and pixels at 300 DPI for PVC card printing.',
+    'Exact CR80 / ISO 7810 ID-1 card dimensions: 85.60 × 53.98 mm, 3.370 × 2.125 inches, 1011 × 638 px at 300 DPI. Includes thickness, corner radius & printer tray table.',
   path: '/blog/cr80-card-dimensions-guide',
   keywords: [
     'cr80 card size in mm',

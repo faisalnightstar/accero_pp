@@ -21,9 +21,9 @@ import {
 import { getCanonicalUrl } from '@/lib/seo/canonical';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'How to Print PVC Cards on Epson L805 & Canon Printers | Accero PrintPortal',
+  title: 'How to Print PVC Cards on Epson L805, L8050 & Canon Trays',
   description:
-    'Step-by-step tutorial on loading PVC card trays, configuring printer driver settings, and printing cards without white borders or margin cutoff.',
+    'Step-by-step Epson L805, L8050 & Canon G-series PVC card tray setup guide. Fix margin cutoffs, choose CD/DVD tray media settings & print 1:1 CR80 cards.',
   path: '/blog/pvc-card-printer-tray-guide',
   keywords: [
     'how to print pvc card on epson l805',
@@ -160,7 +160,7 @@ export default function PvcCardPrinterTrayGuidePage() {
           </header>
 
           {/* Direct Answer Box */}
-          <div className="bg-white border-l-4 border-l-[#8B1E2D] p-6 sm:p-8 rounded-2xl shadow-sm space-y-3">
+          <div className="bg-white border-l-4 border-l-[#8B1E2D] p-6 sm:p-8 rounded-2xl shadow-sm space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#8B1E2D]">
               Quick Summary: 3 Golden Rules for PVC Tray Printing
             </h2>
@@ -175,6 +175,39 @@ export default function PvcCardPrinterTrayGuidePage() {
                 <strong>Print at 100% Scale:</strong> In the browser print dialog, disable "Fit to Printable Area" and set Scale to 100% or "Default".
               </li>
             </ol>
+
+            {/* Quick Model Calibration Matrix + Tool Jump CTA */}
+            <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="font-bold text-[#1D3557]">Epson L805 / L850</div>
+                <div className="text-slate-600 mt-0.5">Tray J • CD/DVD Premium Surface • R260/R290 Driver or EPSON Photo+</div>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="font-bold text-[#1D3557]">Epson L8050 / L18050</div>
+                <div className="text-slate-600 mt-0.5">Native PVC ID Card Tray • Borderless 100% Scale • High Quality</div>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="font-bold text-[#1D3557]">Canon G570 / G670</div>
+                <div className="text-slate-600 mt-0.5">Multi-Purpose Tray J • Printable Disc Media • 0mm Margin</div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/tools/cr80-card-size-calculator"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1D3557] text-white text-xs font-bold hover:bg-[#14243b] transition-colors"
+              >
+                <span>Open CR80 Pixel &amp; DPI Calculator</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/services/pan-card-printing"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 text-[#1D3557] text-xs font-bold hover:bg-slate-200 transition-colors"
+              >
+                <span>Test 1-Click PAN Card Tray Template</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
           {/* Article Body */}

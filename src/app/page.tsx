@@ -40,9 +40,9 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Accero PrintPortal – Online Print Portal & PVC Card Printing Software',
+  title: 'Accero PrintPortal – Online Print Portal & PVC Card Software',
   description:
-    'Accero PrintPortal: Online print portal for CSC VLEs and cyber cafes. Format, preview and print PAN, Aadhaar, Voter, DL, RC and Ration PVC cards with zero waste.',
+    'India’s fast online print portal for CSC VLEs & cyber cafes. Format, verify & print PAN, Aadhaar, Voter ID, DL, RC, Ration & Farmer PVC cards with ₹0 lifetime reprints.',
   path: '/',
   keywords: [
     'print portal',
@@ -583,7 +583,110 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. Frequently Asked Questions (Uses WCAG AAA high-contrast <span className="text-[#8B1E2D] font-mono">Q:</span> markers via FAQSection) */}
+        {/* 7. Operator Solutions, Tools & Cornerstone Guides Internal Link Hub */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#8B1E2D]">
+                  Operator Portals &amp; Calibration Tools
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1D3557] tracking-tight">
+                  Dedicated Workflows for Every Indian Service Center
+                </h2>
+              </div>
+              <Link
+                href="/pricing"
+                className="text-xs font-bold text-[#8B1E2D] hover:underline inline-flex items-center gap-1 shrink-0"
+              >
+                <span>Compare Pay-As-You-Print Rates</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <Link
+                href="/csc-print-portal"
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/50 hover:bg-white transition-all group space-y-1.5"
+              >
+                <div className="text-sm font-bold text-[#1D3557] group-hover:text-[#8B1E2D] transition-colors flex items-center justify-between">
+                  <span>CSC Print Portal for VLEs</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#8B1E2D]" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  High-uptime Jan Seva Kendra workflow with bilingual scripts and automatic failed-lookup refunds.
+                </p>
+              </Link>
+
+              <Link
+                href="/cyber-cafe-printing-software"
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/50 hover:bg-white transition-all group space-y-1.5"
+              >
+                <div className="text-sm font-bold text-[#1D3557] group-hover:text-[#8B1E2D] transition-colors flex items-center justify-between">
+                  <span>Cyber Cafe Printing Software</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#8B1E2D]" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Replace manual Photoshop card actions with 1-click split-screen verification and Epson Tray J alignment.
+                </p>
+              </Link>
+
+              <Link
+                href="/pvc-card-printing-software"
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/50 hover:bg-white transition-all group space-y-1.5"
+              >
+                <div className="text-sm font-bold text-[#1D3557] group-hover:text-[#8B1E2D] transition-colors flex items-center justify-between">
+                  <span>PVC Card Printing Software</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#8B1E2D]" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Exact 85.60 × 53.98 mm ISO 7810 ID-1 card layouts calibrated for Epson L805/L8050 and Canon G-series trays.
+                </p>
+              </Link>
+
+              <Link
+                href="/tools/cr80-card-size-calculator"
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/50 hover:bg-white transition-all group space-y-1.5"
+              >
+                <div className="text-sm font-bold text-[#1D3557] group-hover:text-[#8B1E2D] transition-colors flex items-center justify-between">
+                  <span>CR80 Card Size &amp; DPI Calculator</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#8B1E2D]" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Convert ISO CR80 dimensions to exact pixels at 96, 300, 600, or 1200 DPI with custom bleed settings.
+                </p>
+              </Link>
+
+              <Link
+                href="/blog/what-is-a-digital-print-portal"
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/50 hover:bg-white transition-all group space-y-1.5"
+              >
+                <div className="text-sm font-bold text-[#1D3557] group-hover:text-[#8B1E2D] transition-colors flex items-center justify-between">
+                  <span>What Is a Digital Print Portal?</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#8B1E2D]" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Complete operational guide on how digital print portals work, legal guardrails, and hardware setup.
+                </p>
+              </Link>
+
+              <Link
+                href="/print-portal"
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#8B1E2D]/50 hover:bg-white transition-all group space-y-1.5"
+              >
+                <div className="text-sm font-bold text-[#1D3557] group-hover:text-[#8B1E2D] transition-colors flex items-center justify-between">
+                  <span>Platform Architecture &amp; Specs</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#8B1E2D]" />
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Explore how Accero PrintPortal prevents 502 timeouts, wasted blanks, and double print charges.
+                </p>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Frequently Asked Questions (Uses WCAG AAA high-contrast <span className="text-[#8B1E2D] font-mono">Q:</span> markers via FAQSection) */}
         <FAQSection faqs={homeFaqs} />
 
         {/* 8. Compliance & Legal Guardrail Notice */}

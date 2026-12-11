@@ -22,9 +22,9 @@ import { Cr80CalculatorClient } from '@/components/tools/Cr80CalculatorClient';
 import { Button } from '@/components/ui/Button';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'CR80 Card Size Calculator (Pixels, MM, Inches & DPI) | Accero PrintPortal',
+  title: 'Free CR80 Card Size & Pixel Calculator (300/600 DPI)',
   description:
-    'Free online ISO/IEC 7810 ID-1 (CR80) card dimension calculator. Convert PVC card size to exact pixels for 96, 300, 600, 1200 DPI printer trays (Epson/Canon) with custom bleed.',
+    'Convert CR80 ISO 7810 ID-1 card dimensions (85.60 × 53.98 mm) into exact pixels for 96, 300, 600 & 1200 DPI Epson L805/L8050 & Canon PVC card printer trays.',
   path: '/tools/cr80-card-size-calculator',
   keywords: [
     'cr80 card size calculator',

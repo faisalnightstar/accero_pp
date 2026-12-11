@@ -29,9 +29,9 @@ import { FAQSection } from '@/components/public/FAQSection';
 import { CTASection } from '@/components/public/CTASection';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Digital Print Portal Platform Overview & Architecture | Accero',
+  title: 'Print Portal Architecture & System Specifications',
   description:
-    'Comprehensive overview of Accero PrintPortal: document processing architecture, split-screen missing field detection, ISO CR80 card specifications, and operator economics.',
+    'Technical architecture of Accero PrintPortal: multi-provider lookup cascade, live split-screen editor, ISO CR80 tray alignment & prepaid wallet economics.',
   path: '/print-portal',
   keywords: [
     'digital print portal architecture',

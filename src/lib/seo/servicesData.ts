@@ -48,7 +48,7 @@ export const SERVICES_CONFIG: Record<string, ServiceConfig> = {
     title: 'PVC PAN Card Printing Service',
     shortTitle: 'PAN Card',
     subtitle: 'NSDL & UTI Standard Preformatted Layouts with Instant Verification',
-    metaTitle: 'PVC PAN Card Printing Online | Official ISO CR80 Smart Format',
+    metaTitle: 'PVC PAN Card Printing Online – ISO CR80 Tray Format',
     metaDescription:
       'Print official-standard PVC PAN cards online with pixel-perfect ISO 7810 ID-1 dimensions (85.60 mm × 53.98 mm). Instant number lookup, photo upload, and print-ready PDF export.',
     keywords: [
@@ -181,7 +181,7 @@ export const SERVICES_CONFIG: Record<string, ServiceConfig> = {
     title: 'Aadhaar PVC Card Management & Layout Service',
     shortTitle: 'Aadhaar Card',
     subtitle: 'Bilingual Regional Layout with High-Density Secure QR Code',
-    metaTitle: 'Aadhaar PVC Card Print Online | Standard CR80 Format with QR',
+    metaTitle: 'Aadhaar PVC Card Formatting & Bilingual Print Layout',
     metaDescription:
       'Format and print official-standard Aadhaar PVC cards online with Devanagari regional typography, secure QR code, and exact ISO 7810 dimensions. Instant PDF export.',
     keywords: [
@@ -307,9 +307,9 @@ export const SERVICES_CONFIG: Record<string, ServiceConfig> = {
     title: 'PVC Voter ID (EPIC) Card Printing Service',
     shortTitle: 'Voter ID',
     subtitle: 'National Electoral Standard EPIC Layout with Assembly Details',
-    metaTitle: 'PVC Voter ID Card Print Online | Official Standard EPIC Format',
+    metaTitle: 'Voter ID PVC Card Print Online (EPIC CR80 Format)',
     metaDescription:
-      'Format and print official-standard Voter ID (EPIC) cards on durable PVC layouts. Instant EPIC number lookup, assembly constituency details, and high-DPI PDF export.',
+      'Format & print Voter ID (EPIC) PVC cards with exact ISO 7810 CR80 alignment, assembly constituency mapping, bilingual names & instant PDF export for Epson/Canon trays.',
     keywords: [
       'voter id print portal',
       'voter print portal',
@@ -429,9 +429,9 @@ export const SERVICES_CONFIG: Record<string, ServiceConfig> = {
     title: 'PVC Driving Licence Card Printing Service',
     shortTitle: 'Driving Licence',
     subtitle: 'Smart Card Chip Layout with Vehicle Classes & Validity Dates',
-    metaTitle: 'PVC Driving Licence Print Online | Smart Card Chip Layout',
+    metaTitle: 'Driving Licence PVC Card Print Online (Smart Chip CR80)',
     metaDescription:
-      'Print official-standard PVC Driving Licence smart cards online. Smart chip layout, vehicle class authorizations, RTO details, and instant PVC tray PDF download.',
+      'Format & print your existing Driving Licence (DL) on CR80 PVC smart cards online. Supports vehicle classes (MCWG, LMV), RTO chip layout & instant tray PDF export.',
     keywords: [
       'driving licence print portal',
       'dl print portal',
@@ -555,9 +555,9 @@ export const SERVICES_CONFIG: Record<string, ServiceConfig> = {
     title: 'PVC Vehicle RC Smart Card Printing Service',
     shortTitle: 'Vehicle RC',
     subtitle: 'Vahan Smart Card Layout with Chassis, Engine & Specs',
-    metaTitle: 'PVC Vehicle RC Card Print Online | Vahan Smart Card Format',
+    metaTitle: 'Vehicle RC Smart Card Print Online (Vahan CR80 Format)',
     metaDescription:
-      'Format and print official-standard Vehicle Registration Certificate (RC) smart cards online. Chassis, engine, maker/model specs, and instant PVC card tray PDF export.',
+      'Print Vehicle Registration Certificate (RC) smart cards with chassis, engine, owner & fuel specs formatted to exact 85.60 × 53.98 mm PVC card tray dimensions.',
     keywords: [
       'rc print portal',
       'vehicle rc print portal',
@@ -693,7 +693,7 @@ export const SERVICES_CONFIG: Record<string, ServiceConfig> = {
     title: 'Ration Card Printing Software | Online Ration Card PDF – Accero',
     shortTitle: 'Ration Card',
     subtitle: 'NFSA Food Security Standard Layout with Family Member Records',
-    metaTitle: 'Ration Card Printing Software | Online Ration Card PDF – Accero',
+    metaTitle: 'Ration Card Printing Software – NFSA PVC Card PDF',
     metaDescription:
       'Process, manage and print supported Ration Card documents using Accero PrintPortal. A document-processing workflow for CSC operators, cyber cafes and retailers.',
     keywords: [
@@ -843,7 +843,7 @@ export const SERVICES_CONFIG: Record<string, ServiceConfig> = {
     title: 'Farmer ID Card Printing Software | Farmer Registry – Accero',
     shortTitle: 'Farmer ID Card',
     subtitle: 'AgriStack & State Farmer Registry Preformatted PVC Card Layouts',
-    metaTitle: 'Farmer ID Card Printing Software | Farmer Registry – Accero',
+    metaTitle: 'Farmer ID Card Printing Software – AgriStack CR80',
     metaDescription:
       'Process and print supported Farmer ID and Farmer Registry documents using Accero PrintPortal. Explore document preview, data validation and printing workflows for CSC operators and retailers.',
     keywords: [

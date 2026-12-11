@@ -193,6 +193,44 @@ export default function CscOperatorsSolutionPage() {
             </div>
           </section>
 
+          {/* Daily CSC Kendra Operations Checklist */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-bold text-[#1D3557]">
+                Daily CSC &amp; Jan Seva Kendra Printing Workflow
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Replace fragmented scripts, Photoshop actions, and manual A4 cropping with a repeatable 4-step counter workflow built for busy rural and semi-urban Digital Seva centers:
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <div className="font-bold text-[#1D3557]">1. Verify Citizen Consent &amp; Lookup ID</div>
+                <p className="text-slate-600 leading-relaxed">
+                  Confirm citizen authorization and enter their PAN, Voter EPIC, DL, RC, Ration Card, or Farmer ID, or choose manual formatting mode (₹5) with zero external API wait times.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <div className="font-bold text-[#1D3557]">2. Resolve Amber Missing-Field Prompts</div>
+                <p className="text-slate-600 leading-relaxed">
+                  Inspect live split-screen previews. Whenever an upstream registry omits father name, address, or portrait photo, Accero highlights only those fields in amber before you print a plastic blank.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <div className="font-bold text-[#1D3557]">3. Print 1:1 on Epson or Canon PVC Trays</div>
+                <p className="text-slate-600 leading-relaxed">
+                  Output locked to 85.60 × 53.98 mm ISO CR80 dimensions at 100% scale directly onto inkjet-coated PVC card blanks loaded in Tray J.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <div className="font-bold text-[#1D3557]">4. Archive for ₹0 Lifetime Citizen Reprints</div>
+                <p className="text-slate-600 leading-relaxed">
+                  When returning residents request a spare copy weeks later, reprint from your encrypted vault for ₹0 platform cost and retain 100% margin.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">

@@ -177,6 +177,38 @@ export default function DigitalServiceCentersSolutionPage() {
             </div>
           </section>
 
+          {/* Multi-Counter Center Operations & Compliance */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-bold text-[#1D3557]">
+                Standardizing Multi-Counter PVC Printing Quality
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Whether your center operates 2 desks in a tier-2 town or manages citizen facilitation across multiple Gram Panchayats, consistent CR80 calibration and transparent wallet logs remove staff guesswork and customer disputes:
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <div className="font-bold text-[#1D3557]">Zero Software Training Required</div>
+                <p className="text-slate-600 leading-relaxed">
+                  New counter staff do not need CorelDRAW or Photoshop skills. Pre-calibrated templates lock photo crop boxes, QR alignment, and Devanagari typography automatically.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <div className="font-bold text-[#1D3557]">Hardware-Agnostic Export</div>
+                <p className="text-slate-600 leading-relaxed">
+                  Switch smoothly between Epson L805/L8050 inkjet trays and desktop thermal ribbon printers using crisp 300+ DPI vector PDF exports.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                <div className="font-bold text-[#1D3557]">Verifiable Ledger Reconciliation</div>
+                <p className="text-slate-600 leading-relaxed">
+                  Every UPI deposit, document debit, and automatic timeout refund creates an immutable audit trail matching center cashflow at day-end closing.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">

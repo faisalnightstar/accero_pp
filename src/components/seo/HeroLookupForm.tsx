@@ -89,13 +89,14 @@ export default function HeroLookupForm({
       {/* Helper text & Example filler */}
       <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 px-1 gap-2">
         <div className="flex items-center gap-1.5">
-          <span>Try sample:</span>
+          <span>Sample format:</span>
           <button
             type="button"
             onClick={handleUseExample}
+            aria-label={`Fill sample ${docType.toUpperCase()} format`}
             className="text-[#F4D35E] hover:underline font-mono font-medium transition-colors cursor-pointer"
           >
-            {exampleId}
+            Fill {docType.toUpperCase()} Example
           </button>
         </div>
 

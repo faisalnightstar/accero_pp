@@ -179,6 +179,50 @@ export default function WalletManagementFeaturePage() {
             </div>
           </section>
 
+          {/* Economics & Margin Breakdown Table */}
+          <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-bold text-[#1D3557]">
+                Operator Unit Economics &amp; Prepaid Card Margin Guide
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                See how pay-as-you-print wallet accounting maximizes net profit per PVC card compared to monthly subscription portals or repeat-charge scripts. Your wallet balance never expires.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50 text-slate-700 font-bold uppercase tracking-wider">
+                    <th className="py-3 px-4">Workflow Mode</th>
+                    <th className="py-3 px-4">Platform Fee</th>
+                    <th className="py-3 px-4">Failed Lookup Refund</th>
+                    <th className="py-3 px-4">Customer Re-Print Cost</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-[#1D3557]">Manual Card Formatting</td>
+                    <td className="py-3 px-4 font-bold text-emerald-700">₹5 / card</td>
+                    <td className="py-3 px-4">Not applicable (client-side)</td>
+                    <td className="py-3 px-4 font-bold text-emerald-700">₹0 (Unlimited free reprints)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-[#1D3557]">PAN / Voter / Farmer Lookup</td>
+                    <td className="py-3 px-4 font-bold">₹20 / card</td>
+                    <td className="py-3 px-4 text-emerald-700 font-medium">100% Automatic Rollback</td>
+                    <td className="py-3 px-4 font-bold text-emerald-700">₹0 (Unlimited free reprints)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-[#1D3557]">Aadhaar / Ration / DL / RC</td>
+                    <td className="py-3 px-4 font-bold">₹25 – ₹35 / card</td>
+                    <td className="py-3 px-4 text-emerald-700 font-medium">100% Automatic Rollback</td>
+                    <td className="py-3 px-4 font-bold text-emerald-700">₹0 (Unlimited free reprints)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           {/* FAQs */}
           <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-6">
             <h2 className="text-2xl font-bold text-[#1D3557] flex items-center gap-2">
